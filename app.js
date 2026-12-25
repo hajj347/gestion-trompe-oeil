@@ -102,6 +102,7 @@ async function loadProducts() {
   updateTotal();
 }
 
+
 function renderProducts() {
   $("products").innerHTML = products.map(p => `
     <div class="product">
