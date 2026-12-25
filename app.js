@@ -41,7 +41,6 @@ async function logActivity(message) {
 // CONNEXION
 // ======================================================
 
-
 $("loginBtn").addEventListener("click", async () => {
   const name = $("profile").value;
 
@@ -58,8 +57,8 @@ $("loginBtn").addEventListener("click", async () => {
   $("presence").innerHTML = '<i></i> En ligne';
 
   await loadAll();
+  await startTeamPresence();
 });
-
 // ======================================================
 // CHARGEMENT DES DONNÉES
 // ======================================================
