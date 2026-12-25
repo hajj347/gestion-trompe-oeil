@@ -41,38 +41,23 @@ async function logActivity(message) {
 // CONNEXION
 // ======================================================
 
+
 $("loginBtn").addEventListener("click", async () => {
   const name = $("profile").value;
-  const pin = $("pin").value.trim();
-  $("loginError").textContent = "Connexion...";
 
-  const { data, error } = await db.rpc("verify_team_pin", {
-    p_name: name,
-    p_pin: pin
-  });
-
- if (error || data !== true && data !== "true") {
-    $("loginError").textContent = "Profil ou code PIN incorrect.";
+  if (!TEAM[name]) {
+    alert("Choisis un profil valide.");
     return;
   }
 
   currentUser = name;
+
   $("login").hidden = true;
   $("app").hidden = false;
   $("who").textContent = "Connecté : " + name;
   $("presence").innerHTML = '<i></i> En ligne';
 
-  await logActivity("Connexion de " + name);
   await loadAll();
-});
-
-$("logout").addEventListener("click", async () => {
-  await logActivity("Déconnexion de " + currentUser);
-  currentUser = null;
-  $("app").hidden = true;
-  $("login").hidden = false;
-  $("pin").value = "";
-  $("presence").innerHTML = '<i></i> Hors ligne';
 });
 
 // ======================================================
