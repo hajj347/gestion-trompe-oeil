@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171717"><title>Trompe-l'œil — Gestion</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="top">
+      <div><p class="eyebrow">ESPACE ÉQUIPE</p><h1>Trompe-l'œil <span>✦</span></h1><p class="muted">Stocks · Commandes · Vente flash</p></div>
+      <div id="presence" class="presence"><i></i> Hors ligne</div>
+    </header>
+
+    <section id="login" class="panel login">
+      <h2>Connexion équipe</h2><p class="muted">Choisis ton profil et saisis ton code PIN.</p>
+      <label>Profil<select id="profile"><option>Majid</option><option>Hafsa</option><option>Kawthar</option><option>Halima</option></select></label>
+      <label>Code PIN<input id="pin" inputmode="numeric" type="password" maxlength="8" placeholder="Ton code PIN"></label>
+      <button id="loginBtn">Se connecter</button><p id="loginError" class="error"></p>
+      <p class="tiny muted">Les codes PIN doivent être configurés dans Supabase avant la mise en ligne.</p>
+    </section>
+
+    <div id="app" hidden>
+      <section class="panel sale">
+        <div><p class="eyebrow">DATE DE LA VENTE FLASH</p><input id="saleDate" type="date"></div>
+        <div class="userline"><span id="who"></span><button class="ghost" id="logout">Déconnexion</button></div>
+      </section>
+      <section class="stats">
+        <article class="panel"><p class="muted">Chiffre d'affaires</p><strong id="revenue">0 €</strong></article>
+        <article class="panel"><p class="muted">Commandes</p><strong id="orderCount">0</strong></article>
+        <article class="panel"><p class="muted">Équipe en ligne</p><strong id="onlineCount">1 / 4</strong><div id="onlinePeople" class="people"></div></article>
+      </section>
+      <section class="panel">
+        <div class="sectionhead"><div><p class="eyebrow">INVENTAIRE</p><h2>Stocks disponibles</h2></div><span class="muted tiny">Ajustement par unité</span></div>
+        <div id="products" class="products"></div>
+      </section>
+      <section class="panel">
+        <div class="sectionhead"><div><p class="eyebrow">SNAPCHAT</p><h2>Nouvelle commande</h2></div></div>
+        <form id="orderForm" class="formgrid">
+          <label>Nom du profil Snapchat<input id="snap" required placeholder="@pseudo"></label>
+          <label>Produit<select id="productSelect"></select></label>
+          <label>Quantité<input id="quantity" type="number" min="1" value="1" required></label>
+          <label>Livraison<select id="delivery"><option value="false">Non — retrait</option><option value="true">Oui — livraison</option></select></label>
+          <label class="wide">Notes (facultatif)<input id="notes" placeholder="Adresse, précision…"></label>
+          <button class="wide" type="submit">Ajouter la commande</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="sectionhead"><div><p class="eyebrow">SUIVI</p><h2>Commandes</h2></div><span class="muted tiny">Les actions sont historisées</span></div>
+        <div id="orders" class="orders"><p class="muted">Chargement…</p></div>
+      </section>
+      <section class="panel">
+        <div class="sectionhead"><div><p class="eyebrow">TRAÇABILITÉ</p><h2>Historique récent</h2></div></div>
+        <div id="history" class="history"></div>
+      </section>
+      <p class="tiny muted foot">Données partagées via Supabase. Ne partagez jamais les clés secrètes du projet.</p>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body></html>
