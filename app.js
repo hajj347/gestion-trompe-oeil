@@ -2,10 +2,10 @@
 const SUPABASE_URL = "https://zyqmfdompchwjsjlmcjq.supabase.co/rest/v1/";
 const SUPABASE_ANON_KEY = "sb_publishable_OfRLMO36OfD1bt0VsbCKxQ_ckFEJPTf";
 const TEAM = {
-  Majid:   {color:"#3478f6", pin:""},
-  Hafsa:   {color:"#e65b9a", pin:""},
-  Kawthar: {color:"#239b75", pin:""},
-  Halima:  {color:"#9466d8", pin:""}
+  Majid:   {color:"#3478f6", pin:"3434"},
+  Hafsa:   {color:"#e65b9a", pin:"3434"},
+  Kawthar: {color:"#239b75", pin:"3434"},
+  Halima:  {color:"#9466d8", pin:"3434"}
 };
 const ITEMS = [
   {name:"Cacahuète",price:7},{name:"Noisette",price:7},
