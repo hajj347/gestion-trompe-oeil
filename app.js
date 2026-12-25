@@ -490,4 +490,69 @@ $("saleDate").addEventListener("change", async () => {
   } else {
     await logActivity("Date de vente modifiée : " + $("saleDate").value);
   }
+});// ======================================================
+// PRESENCE DE L'EQUIPE EN TEMPS REEL
+// ======================================================
+
+let teamPresenceChannel = null;
+
+function showTeamPresence(state) {
+  const members = [...new Set(
+    Object.values(state)
+      .flat()
+      .map(member => member.name)
+      .filter(Boolean)
+  )];
+
+  $("teamPresence").innerHTML = members.length
+    ? members.map(name =>
+        `<span style="display:inline-block;margin:4px;padding:6px 10px;border-radius:12px;background:#e8f5e9">
+          🟢 ${escapeHTML(name)}
+        </span>`
+      ).join("")
+    : "Personne en ligne";
+}
+
+async function startTeamPresence() {
+  if (!currentUser) return;
+
+  if (teamPresenceChannel) {
+    await db.removeChannel(teamPresenceChannel);
+  }
+
+  if (!$("teamPresence")) {
+    $("presence").insertAdjacentHTML(
+      "afterend",
+      '<div id="teamPresence" style="margin:10px 0">Chargement des présences...</div>'
+    );
+  }
+
+  teamPresenceChannel = db.channel("equipe-en-ligne", {
+    config: {
+      presence: { key: currentUser }
+    }
+  });
+
+  teamPresenceChannel
+    .on("presence", { event: "sync" }, () => {
+      showTeamPresence(teamPresenceChannel.presenceState());
+    })
+    .subscribe(async status => {
+      if (status === "SUBSCRIBED") {
+        await teamPresenceChannel.track({
+          name: currentUser,
+          online_at: new Date().toISOString()
+        });
+      }
+    });
+}
+
+$("loginBtn").addEventListener("click", () => {
+  setTimeout(startTeamPresence, 500);
+});
+
+window.addEventListener("pagehide", () => {
+  if (teamPresenceChannel) {
+    teamPresenceChannel.untrack();
+  }
 });
