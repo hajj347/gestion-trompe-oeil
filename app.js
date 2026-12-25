@@ -1,6 +1,6 @@
 // Configuration Supabase : renseigner les deux valeurs publiques après création du projet.
-const SUPABASE_URL = "REMPLACER_PAR_URL_SUPABASE";
-const SUPABASE_ANON_KEY = "REMPLACER_PAR_CLE_ANON_SUPABASE";
+const SUPABASE_URL = "https://zyqmfdompchwjsjlmcjq.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_OfRLMO36OfD1bt0VsbCKxQ_ckFEJPTf";
 const TEAM = {
   Majid:   {color:"#3478f6", pin:""},
   Hafsa:   {color:"#e65b9a", pin:""},
