@@ -51,7 +51,7 @@ $("loginBtn").addEventListener("click", async () => {
     p_pin: pin
   });
 
-  if (error || data !== true) {
+ if (error || data !== true && data !== "true") {
     $("loginError").textContent = "Profil ou code PIN incorrect.";
     return;
   }
