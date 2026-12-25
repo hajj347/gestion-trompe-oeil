@@ -84,7 +84,22 @@ async function loadProducts() {
 
   products = data || [];
   renderProducts();
-  renderProductChoices();
+
+  document.querySelectorAll(".line-product").forEach(select => {
+    const selected = select.value;
+
+    select.innerHTML = products.map(p => `
+      <option value="${escapeHTML(p.name)}">
+        ${escapeHTML(p.name)} — ${money(p.price)} (stock : ${p.stock})
+      </option>
+    `).join("");
+
+    if (products.some(p => p.name === selected)) {
+      select.value = selected;
+    }
+  });
+
+  updateTotal();
 }
 
 function renderProducts() {
