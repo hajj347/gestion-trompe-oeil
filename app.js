@@ -433,7 +433,25 @@ function orderTotal(order) {
 
   return total + (order.delivery ? Number(order.delivery_fee || 0) : 0);
 }
+async function deleteCompletedOrder(id) {
+  if (!confirm(`Supprimer définitivement la commande #${id} ?`)) {
+    return;
+  }
 
+  const { error } = await db.rpc("delete_completed_team_order", {
+    p_order_id: id,
+    p_deleted_by: currentUser
+  });
+
+  if (error) {
+    alert("Erreur : " + error.message);
+    return;
+  }
+
+  alert("Commande supprimée !");
+  await loadOrders();
+  await loadHistory();
+}
 function renderOrders() {
   $("orders").innerHTML = orders.map(o => `
     <div class="order">
@@ -446,6 +464,11 @@ function renderOrders() {
       <p>Responsable : ${escapeHTML(o.assigned_to || "Non attribué")}</p>
       <p>Créée par : ${escapeHTML(o.created_by || "")}</p>
       <p>Statut : <strong>${escapeHTML(o.status)}</strong></p>
+      ${o.status === "Terminée" ? `
+  <button type="button" onclick="deleteCompletedOrder(${o.id})">
+    Supprimer
+  </button>
+` : ""}
       <p>${escapeHTML(o.notes || "")}</p>
       <label>Changer le statut
         <select onchange="changeStatus(${o.id}, this.value)">
