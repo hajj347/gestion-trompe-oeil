@@ -329,6 +329,8 @@ form.addEventListener("submit", async event => {
   const deliveryFee = delivery ? Number($("deliveryFee").value || 0) : 0;
   const assignedTo = $("assignedTo").value;
   const notes = $("notes").value.trim();
+  const desiredDate = $("desiredDate").value;
+  const desiredTime = $("desiredTime").value;
 
   if (!snapName) {
     alert("Entre le pseudo Snapchat.");
@@ -361,12 +363,14 @@ form.addEventListener("submit", async event => {
 
   const { error } = await db.rpc("create_team_order", {
     p_snap_name: snapName,
-    p_items: items,
-    p_delivery: delivery,
-    p_delivery_fee: deliveryFee,
-    p_notes: notes,
-    p_created_by: currentUser,
-    p_assigned_to: assignedTo
+p_items: items,
+p_delivery: delivery,
+p_delivery_fee: deliveryFee,
+p_notes: notes,
+p_created_by: currentUser,
+p_assigned_to: assignedTo,
+p_desired_date: desiredDate,
+p_desired_time: desiredTime
   });
 
   button.disabled = false;
@@ -435,6 +439,8 @@ function renderOrders() {
     <div class="order">
       <strong>Commande #${o.id} — ${escapeHTML(o.snap_name)}</strong>
       <p>${orderItemsText(o)}</p>
+      <p>Date souhaitée : ${o.desired_date ? new Date(o.desired_date + "T00:00:00").toLocaleDateString("fr-FR") : "Non précisée"}</p>
+<p>Heure souhaitée : ${o.desired_time ? String(o.desired_time).slice(0,5) : "Non précisée"}</p>
       <p>Total : <strong>${money(orderTotal(o))}</strong></p>
       <p>Livraison : ${o.delivery ? "Oui (" + money(o.delivery_fee) + ")" : "Non"}</p>
       <p>Responsable : ${escapeHTML(o.assigned_to || "Non attribué")}</p>
