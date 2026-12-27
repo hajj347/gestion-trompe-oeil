@@ -219,6 +219,17 @@ form.innerHTML = `
       <option value="true">Oui — livraison</option>
     </select>
   </label>
+  
+  <label>
+    Date souhaitée de la commande
+    <input id="desiredDate" type="date" required>
+  </label>
+
+  <label>
+    Heure souhaitée
+    <input id="desiredTime" type="time" required>
+  </label>
+
 
   <label>
     Prix de la livraison (€)
