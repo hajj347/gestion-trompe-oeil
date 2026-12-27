@@ -102,31 +102,63 @@ async function loadProducts() {
 }
 
 
+
 function renderProducts() {
-  $("products").innerHTML = products.map(p => `
-    <div class="product">
-      <div>
-        <strong>${escapeHTML(p.name)}</strong>
-        <div class="muted">${money(p.price)} / pièce</div>
+  const PRODUCT_IMAGES = {
+    cacahuete: "https://zyqmfdompchwjsjlmcjq.supabase.co/storage/v1/object/public/photos-produits/cacahuete.jpg",
+    noisette: "https://zyqmfdompchwjsjlmcjq.supabase.co/storage/v1/object/public/photos-produits/noisette.jpg",
+    pecan: "https://zyqmfdompchwjsjlmcjq.supabase.co/storage/v1/object/public/photos-produits/pecan.jpg",
+    pistache: "https://zyqmfdompchwjsjlmcjq.supabase.co/storage/v1/object/public/photos-produits/pistache.jpg",
+    citron: "https://zyqmfdompchwjsjlmcjq.supabase.co/storage/v1/object/public/photos-produits/citron.jpg",
+    framboise: "https://zyqmfdompchwjsjlmcjq.supabase.co/storage/v1/object/public/photos-produits/framboise.jpg"
+  };
+
+  $("products").innerHTML = products.map(p => {
+    const key = p.name
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+
+    const photo = PRODUCT_IMAGES[key];
+
+    return `
+      <div class="product">
+        <div style="display:flex;align-items:center;gap:12px;min-width:0">
+          ${photo ? `
+            <img
+              src="${photo}"
+              alt="${escapeHTML(p.name)}"
+              loading="lazy"
+              style="width:90px;height:90px;object-fit:cover;border-radius:12px;flex-shrink:0"
+            >
+          ` : ""}
+          <div>
+            <strong>${escapeHTML(p.name)}</strong>
+            <div class="muted">${money(p.price)} / pièce</div>
+          </div>
+        </div>
+
+        <div class="stock-editor">
+          <input
+            type="number"
+            min="0"
+            step="1"
+            id="stock-${escapeHTML(p.name)}"
+            value="${Number(p.stock)}"
+            aria-label="Stock ${escapeHTML(p.name)}"
+            style="width:85px"
+          >
+          <button type="button"
+            onclick="saveStock('${escapeHTML(p.name)}')">
+            Enregistrer
+          </button>
+        </div>
       </div>
-      <div class="stock-editor">
-        <input
-          type="number"
-          min="0"
-          step="1"
-          id="stock-${escapeHTML(p.name)}"
-          value="${Number(p.stock)}"
-          aria-label="Stock ${escapeHTML(p.name)}"
-          style="width:85px"
-        >
-        <button type="button"
-          onclick="saveStock('${escapeHTML(p.name)}')">
-          Enregistrer
-        </button>
-      </div>
-    </div>
-  `).join("");
+    `;
+  }).join("");
 }
+
 
 async function saveStock(name) {
   const input = document.getElementById("stock-" + name);
